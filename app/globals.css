@@ -1,8 +1,9 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
+  --background: #05070b;
+  --foreground: #f4f4f5;
 }
 
 @theme inline {
@@ -12,15 +13,223 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  height: 100%;
+  overflow-x: clip;
+  background: var(--background);
 }
 
 body {
-  background: var(--background);
+  margin: 0;
+  min-height: 100%;
+  min-height: 100dvh;
+  overflow-x: clip;
+  background-color: var(--background);
+  background-image:
+    linear-gradient(180deg, rgba(2, 6, 23, 0.68), rgba(15, 23, 42, 0.8)),
+    url("/coaster-splash.png");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  touch-action: manipulation;
+}
+
+button,
+label,
+input {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+input:focus-visible,
+label:has(input:focus-visible) {
+  outline: 2px solid rgb(251 191 36);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: rgba(251, 191, 36, 0.4);
+  color: white;
+}
+
+.app-shell {
+  position: relative;
+  width: 100%;
+  min-height: 100dvh;
+  overflow-x: clip;
+}
+
+.app-page {
+  width: 100%;
+  min-height: 100dvh;
+  padding: 0.75rem;
+  padding-top: calc(1rem + env(safe-area-inset-top));
+  padding-bottom: calc(1rem + env(safe-area-inset-bottom));
+  padding-left: calc(0.75rem + env(safe-area-inset-left));
+  padding-right: calc(0.75rem + env(safe-area-inset-right));
+}
+
+.app-surface {
+  width: 100%;
+  max-width: 72rem;
+  min-width: 0;
+  margin-inline: auto;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 1.75rem;
+  background: rgba(2, 6, 23, 0.72);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(18px);
+}
+
+.app-panel {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1.5rem;
+  background: rgba(15, 23, 42, 0.72);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(16px);
+}
+
+.form-input {
+  width: 100%;
+  min-height: 48px;
+  font-size: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 1.25rem;
+  background: rgba(255, 255, 255, 0.08);
+  color: white;
+  padding: 0.875rem 1rem;
+  outline: none;
+}
+
+.form-input::placeholder {
+  color: rgba(244, 244, 245, 0.55);
+}
+
+.touch-button {
+  min-height: 48px;
+  width: 100%;
+  border: 1px solid transparent;
+  border-radius: 1.25rem;
+  padding: 0.9rem 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: transform 150ms ease, background-color 150ms ease, border-color 150ms ease;
+}
+
+.touch-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.touch-button:active {
+  transform: scale(0.98);
+}
+
+.touch-target {
+  min-height: 48px;
+}
+
+.guest-entry-row {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  align-items: stretch;
+  gap: 0.5rem;
+}
+
+.guest-entry-input {
+  width: auto;
+  min-width: 0;
+  flex: 1 1 0%;
+}
+
+.guest-add-button {
+  width: auto;
+  min-width: 5.5rem;
+  flex: 0 0 auto;
+  padding-inline: 1rem;
+}
+
+.wrap-safe {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.eyebrow {
+  overflow-wrap: anywhere;
+  color: rgb(252 211 77);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  line-height: 1.25rem;
+  text-transform: uppercase;
+}
+
+.app-background {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-position: center;
+  background-size: cover;
+  pointer-events: none;
+}
+
+.app-background-fixed {
+  position: fixed;
+}
+
+.dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow-y: auto;
+  background: rgba(0, 0, 0, 0.58);
+  padding-top: calc(0.75rem + env(safe-area-inset-top));
+  padding-right: calc(0.75rem + env(safe-area-inset-right));
+  padding-bottom: calc(0.75rem + env(safe-area-inset-bottom));
+  padding-left: calc(0.75rem + env(safe-area-inset-left));
+  backdrop-filter: blur(8px);
+}
+
+@media (min-width: 640px) {
+  .app-page {
+    padding: 1.5rem;
+    padding-top: calc(1.5rem + env(safe-area-inset-top));
+    padding-bottom: calc(1.5rem + env(safe-area-inset-bottom));
+    padding-left: calc(1.5rem + env(safe-area-inset-left));
+    padding-right: calc(1.5rem + env(safe-area-inset-right));
+  }
+
+  .dialog-backdrop {
+    align-items: center;
+    padding: 1rem;
+  }
 }

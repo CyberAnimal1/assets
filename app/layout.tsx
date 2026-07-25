@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
+import type { Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { AuthProvider } from "./auth-provider";
+import { CacheCleanup } from "./cache-cleanup";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -17,6 +20,12 @@ export const metadata: Metadata = {
   description: "Track park days, coasters, and ride history on the go.",
 };
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -27,7 +36,10 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="flex min-h-dvh flex-col bg-zinc-950 text-white">
+        <CacheCleanup />
+        <AuthProvider>{children}</AuthProvider>
+      </body>
     </html>
   );
 }
